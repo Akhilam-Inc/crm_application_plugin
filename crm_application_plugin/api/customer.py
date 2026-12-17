@@ -277,7 +277,6 @@ def create_customer(
             {
                 "doctype": "Customer",
                 "customer_name": customer_name,
-                "salutation": salutation or "",
                 "custom_contact": mobile_number,
                 "customer_type": "Individual",
                 "territory": "All Territories",
@@ -298,6 +297,10 @@ def create_customer(
             contact_doc = frappe.get_doc(
                 {
                     "doctype": "Contact",
+                    # Customer has no salutation field in ERPNext v16; Contact does.
+                    "salutation": salutation
+                    if salutation and frappe.db.exists("Salutation", salutation)
+                    else None,
                     "first_name": customer_name,
                     "phone_nos": [{"phone": mobile_number, "is_primary_mobile_no": 1}],
                     "links": [
@@ -577,7 +580,7 @@ def get_lead_source():
         lead_source_list = frappe.db.sql(
             """
 			SELECT name, custom_index
-			FROM `tabLead Source`
+			FROM `tabUTM Source`
 			WHERE custom_index >= 0 {conditions}
             ORDER BY custom_index ASC
 			LIMIT %(offset)s, 20

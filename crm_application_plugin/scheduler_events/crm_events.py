@@ -100,7 +100,7 @@ def sync_customer_tiers_scheduler():
 
             if not updated_customers:
                 frappe.log_error("No customers with updated invoices found since last sync.", "Customer Tier Sync Info")
-                frappe.db.set_value("Aetas CRM Configuration", None, "last_customer_tier_sync", now())
+                frappe.db.set_single_value("Aetas CRM Configuration", "last_customer_tier_sync", now())
                 return
             
             for i in range(0, len(updated_customers), batch_size):
@@ -113,7 +113,7 @@ def sync_customer_tiers_scheduler():
                 )
 
         # ✅ Always update sync time
-        frappe.db.set_value("Aetas CRM Configuration", None, "last_customer_tier_sync", now())
+        frappe.db.set_single_value("Aetas CRM Configuration", "last_customer_tier_sync", now())
 
     except Exception as e:
         frappe.log_error(message=frappe.get_traceback(), title="Customer Tier Sync Scheduler Error")

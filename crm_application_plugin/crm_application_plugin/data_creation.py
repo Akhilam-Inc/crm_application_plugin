@@ -4,11 +4,11 @@ from datetime import datetime, timedelta
 
 def get_items_and_customers():
 
-    items = frappe.db.get_all("Item Price" , fields = ['item_code'] , page_length = 50)
-    customers = frappe.db.get_all("Customer" , fields = ['name'], page_length = 20)
+    items = frappe.db.get_all("Item Price" , fields = ['item_code'] , limit = 50)
+    customers = frappe.db.get_all("Customer" , fields = ['name'], limit = 20)
     sales_persons = frappe.db.get_all("Sales Person" , fields = ['sales_person_name'] ,  filters = {
         'is_group' : 0
-    }, page_length= 15)
+    }, limit= 15)
 
     return {
         "items":[item['item_code'] for item in items],

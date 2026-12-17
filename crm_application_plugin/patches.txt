@@ -1,0 +1,4 @@
+[pre_model_sync]
+
+[post_model_sync]
+crm_application_plugin.patches.move_lead_source_index_to_utm_source

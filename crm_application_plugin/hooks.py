@@ -5,6 +5,8 @@ app_description = "plugin for crm applications"
 app_email = "tailorraj111@gmail.com"
 app_license = "MIT"
 
+required_apps = ["erpnext"]
+
 # Includes in <head>
 # ------------------
 
@@ -99,6 +101,7 @@ fixtures = [
                     "Lead-custom_journey",
                     "Lead-custom_lead_journey",
                     "Lead-custom_followup_date",
+                    "UTM Source-custom_index",
                 ],
             ]
         ],
